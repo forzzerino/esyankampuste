@@ -1,4 +1,4 @@
-# 🎓 Eşyan Kampüste
+#  Eşyan Kampüste
 
 Üniversite kampüsü öğrencileri için geliştirilmiş, ikinci el eşya **alım-satım**, **takas** ve **kayıp-bulundu** platformudur. 
 
@@ -6,7 +6,7 @@ Proje; modern bir **Vue 3** frontend arayüzü ile JWT tabanlı kimlik doğrulam
 
 ---
 
-## 🌟 Öne Çıkan Özellikler
+##  Öne Çıkan Özellikler
 
 *   **Çift Çalışma Modu (Hybrid):** Uygulama ister tam sürüm (PostgreSQL veritabanı bağlantısı ile) ister **Demo Modu** (backend gerektirmeksizin simüle edilmiş verilerle) çalıştırılabilir.
 *   **Detaylı Teklif Sistemi:** Öğrenciler takaslık ürünlere doğrudan fiyat teklifleri ve açıklamalar içeren başvurular gönderebilir.
@@ -16,7 +16,7 @@ Proje; modern bir **Vue 3** frontend arayüzü ile JWT tabanlı kimlik doğrulam
 
 ---
 
-## 📂 Proje Yapısı
+##  Proje Yapısı
 
 ```text
 esyankampuste/
@@ -42,14 +42,12 @@ esyankampuste/
 
 ---
 
-## 💻 Kullanılan Teknolojiler
+##  Kullanılan Teknolojiler
 
 ### Frontend
 *   **Vue 3 (Composition API):** Reaktif arayüz geliştirme.
-*   **Vite:** Hızlı geliştirme ve derleme aracı.
 *   **Vuex:** Global durum yönetimi (Giriş/çıkış kontrolleri).
 *   **Vue Router:** Dinamik rotalar ve slug tabanlı modal gösterimi.
-*   **Tailwind CSS & Flowbite:** Responsive, modern ve şık arayüz tasarımı.
 *   **Axios:** HTTP istekleri yönetimi.
 *   **Vue3-Toastify:** Kullanıcı dostu bildirim pencereleri.
 
@@ -63,7 +61,7 @@ esyankampuste/
 
 ---
 
-## 🚀 Çalıştırma ve Kurulum
+##  Çalıştırma ve Kurulum
 
 ### 1. Seçenek: Demo Modunda Başlatma (Sadece Frontend)
 Uygulamayı backend ve veritabanı kurulumu yapmadan, mock veriler ve otomatik giriş yapılmış bir kullanıcıyla doğrudan denemek için:
@@ -122,7 +120,7 @@ npm run dev
 
 ---
 
-## 🔐 Demo Hesap Bilgileri
+##  Demo Hesap Bilgileri
 
 `node seed.js` çalıştırıldıktan (veya Demo Modu aktif edildikten) sonra platforma aşağıdaki test hesaplarıyla giriş yapabilirsiniz:
 
@@ -134,7 +132,7 @@ npm run dev
 
 ---
 
-## API Endpoints
+# API Endpoints
 
 Tüm API isteklerinin taban adresi `http://localhost:3000`'dir. Yetki (Auth) gerektiren isteklere `Authorization: Bearer: <token>` başlığı (Header) eklenmelidir.
 Önce login olup token (bearer) almalısınız, sonra yetkili işlemleri yapmalısınız.
@@ -183,4 +181,3 @@ Tüm API isteklerinin taban adresi `http://localhost:3000`'dir. Yetki (Auth) ger
 | **GET** | `/users` | Hayır | Sistemdeki tüm kullanıcıları listeler. |
 | **GET** | `/users/:id` | Hayır | ID bazlı tekil kullanıcı detaylarını getirir. |
 | **DELETE** | `/users/:id/delete` | Hayır | Kullanıcıyı veritabanından siler. |
-
