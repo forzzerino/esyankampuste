@@ -10,7 +10,7 @@ export function latestProducts() {
     if (DEMO_MODE) {
       // İlk 4 ürünü "son ilanlar" olarak döndür
       const allProducts = [...mockProducts, ...mockLostProducts];
-      latestdata.value = { data: allProducts.slice(0, 4) };
+      latestdata.value = allProducts.slice(0, 4);
       loading.value = false;
       return;
     }
