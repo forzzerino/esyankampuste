@@ -134,20 +134,53 @@ npm run dev
 
 ---
 
-## 🛰️ API Uç Noktaları (Endpoints)
+## API Endpoints
 
-### Kimlik Doğrulama (`/api/auth`)
-*   `POST /register` - Yeni kullanıcı kaydı.
-*   `POST /login` - Oturum açma (JWT üretilir).
-*   `GET /logout` - Oturumu sonlandırma.
-*   `POST /forgotpassword` - Şifre sıfırlama e-postası gönderimi.
+Tüm API isteklerinin taban adresi `http://localhost:3000`'dir. Yetki (Auth) gerektiren isteklere `Authorization: Bearer: <token>` başlığı (Header) eklenmelidir.
+Önce login olup token (bearer) almalısınız, sonra yetkili işlemleri yapmalısınız.
 
-### İlan Yönetimi (`/api/products`)
-*   `GET /product-ads` - Tüm aktif ilanları filtreleme, arama ve sayfalama parametreleri ile getirir.
-*   `POST /` - Yeni takaslık veya kayıp ilanı oluşturur (Görsel yükleme destekli).
-*   `GET /myproductads` - Giriş yapmış kullanıcının kendi ilanlarını listeler.
-*   `GET /latest` - Ana sayfada sergilenmek üzere en son eklenen 4 ilanı getirir.
+### Kimlik Doğrulama ve Profil (`src/routes/AuthRoutes.js`)
 
-### Başvurular (`/api/apply`)
-*   `POST /` - Belirli bir ilana fiyat teklifi ve mesaj içeren başvuru gönderir.
-*   `GET /forms` - Kullanıcının yaptığı tüm ilan başvurularını listeler.
+| Metot | API Rotası | Yetki? | Açıklama |
+| :--- | :--- | :---: | :--- |
+| **POST** | `/authorization/signup` | Hayır | `JSON Body`: `name`, `surname`, `email`, `password`, `university_number`, `phone`. Yeni üye oluşturur. |
+| **POST** | `/authorization/login` | Hayır | `JSON Body`: `email`, `password`. Oturum açar ve JWT döner. |
+| **GET** | `/authorization/profile` | Evet | Giriş yapmış kullanıcının profil bilgilerini getirir. |
+| **GET** | `/authorization/logout` | Evet | Oturumu sonlandırır. |
+| **POST** | `/authorization/profileimageupload` | Evet | `Multipart/Form-Data`: `profile_img` (dosya). Profil resmi yükler. |
+| **POST** | `/authorization/forgotpassword` | Hayır | `JSON Body`: `email`. Şifre sıfırlama e-postası tetikler. |
+| **PUT** | `/authorization/resetpassword` | Hayır | `Query`: `resetPasswordToken`, `JSON Body`: `password`. Şifreyi günceller. |
+| **PUT** | `/authorization/edit` | Evet | `JSON Body`: `name`, `surname`, `phone`, `email`, `university_number`. Profili düzenler. |
+
+### Ürün ve İlan Yönetimi (`src/routes/ProductAdsRoutes.js`)
+
+| Metot | API Rotası | Yetki? | Açıklama |
+| :--- | :--- | :---: | :--- |
+| **POST** | `/productads/addproduct` | Evet | `Multipart/Form-Data`: `image` (dosya) + `title`, `description`, `price`, `islost`, `isactive`. Yeni ilan ekler. |
+| **GET** | `/productads/product-ads` | Hayır | Tüm ilanları arama (`search`), durum (`islost`) ve sayfalama ile getirir. |
+| **GET** | `/productads/latest` | Hayır | En son eklenen ilanları listeler. |
+| **GET** | `/productads/itemheadings` | Hayır | Fiyatlarına göre filtrelenmiş ürün başlıklarını döner. |
+| **GET** | `/productads/tradingitems` | Hayır | Tipi `Trade` (takas) olan aktif ilanları getirir. |
+| **PUT** | `/productads/:id/edit` | Evet | İlanı günceller (Sadece ilan sahibi). |
+| **DELETE** | `/productads/:id/delete` | Evet | İlanı siler (Sadece ilan sahibi). |
+| **GET** | `/productads/:id/like` | Evet | İlanı beğenilenlere ekler. |
+| **DELETE** | `/productads/:id/unlike` | Evet | İlanın beğenisini kaldırır. |
+| **GET** | `/productads/myproductads` | Evet | Giriş yapmış kullanıcının kendi ilanlarını listeler. |
+| **DELETE** | `/productads/myproductads/:id/delete` | Evet | Kullanıcının kendi ilanını doğrudan silmesini sağlar. |
+
+### İlan Başvuruları (`src/routes/ApplyFormsRoutes.js`)
+
+| Metot | API Rotası | Yetki? | Açıklama |
+| :--- | :--- | :---: | :--- |
+| **GET** | `/applied_forms/forms` | Evet | Giriş yapmış kullanıcının yaptığı başvuruları listeler. |
+| **POST** | `/applied_forms/apply` | Evet | `Multipart/Form-Data`: `image` (dosya) + `product_ad_id`, `price`, `description`, `name`, `surname`, `email`, `phone`. İlana teklif/başvuru oluşturur. |
+| **DELETE** | `/applied_forms/:apply_form_id/delete` | Evet | Yapılmış olan bir başvuruyu iptal eder/siler. |
+
+### Kullanıcı Yönetimi (`src/routes/UsersRoutes.js`)
+
+| Metot | API Rotası | Yetki? | Açıklama |
+| :--- | :--- | :---: | :--- |
+| **GET** | `/users` | Hayır | Sistemdeki tüm kullanıcıları listeler. |
+| **GET** | `/users/:id` | Hayır | ID bazlı tekil kullanıcı detaylarını getirir. |
+| **DELETE** | `/users/:id/delete` | Hayır | Kullanıcıyı veritabanından siler. |
+

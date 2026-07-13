@@ -11,7 +11,8 @@ CREATE TABLE IF NOT EXISTS users (
     phone VARCHAR(50),
     profile_img VARCHAR(255),
     reset_password_token VARCHAR(255),
-    reset_password_expire TIMESTAMP
+    reset_password_expire TIMESTAMP,
+    generate_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
 -- 2. Product Ads Table
