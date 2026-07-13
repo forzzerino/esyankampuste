@@ -6,7 +6,7 @@ Proje; modern bir **Vue 3** frontend arayüzü ile JWT tabanlı kimlik doğrulam
 
 ---
 
-## 🌟 Öne Çıkan Özellikler
+##  Öne Çıkan Özellikler
 
 *   **Çift Çalışma Modu (Hybrid):** Uygulama ister tam sürüm (PostgreSQL veritabanı bağlantısı ile) ister **Demo Modu** (backend gerektirmeksizin simüle edilmiş verilerle) çalıştırılabilir.
 *   **Detaylı Teklif Sistemi:** Öğrenciler takaslık ürünlere doğrudan fiyat teklifleri ve açıklamalar içeren başvurular gönderebilir.
@@ -16,7 +16,7 @@ Proje; modern bir **Vue 3** frontend arayüzü ile JWT tabanlı kimlik doğrulam
 
 ---
 
-## 📂 Proje Yapısı
+##  Proje Yapısı
 
 ```text
 esyankampuste/
@@ -42,7 +42,7 @@ esyankampuste/
 
 ---
 
-## 💻 Kullanılan Teknolojiler
+##  Kullanılan Teknolojiler
 
 ### Frontend
 *   **Vue 3 (Composition API):** Reaktif arayüz geliştirme.
@@ -122,7 +122,7 @@ npm run dev
 
 ---
 
-## 🔐 Demo Hesap Bilgileri
+##  Demo Hesap Bilgileri
 
 `node seed.js` çalıştırıldıktan (veya Demo Modu aktif edildikten) sonra platforma aşağıdaki test hesaplarıyla giriş yapabilirsiniz:
 
@@ -134,7 +134,7 @@ npm run dev
 
 ---
 
-## 🛰️ API Uç Noktaları (Endpoints)
+##  API Uç Noktaları (Endpoints)
 
 ### Kimlik Doğrulama (`/api/auth`)
 *   `POST /register` - Yeni kullanıcı kaydı.
