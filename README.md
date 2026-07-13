@@ -1,4 +1,4 @@
-# 🎓 Eşyan Kampüste
+#  Eşyan Kampüste
 
 Üniversite kampüsü öğrencileri için geliştirilmiş, ikinci el eşya **alım-satım**, **takas** ve **kayıp-bulundu** platformudur. 
 
@@ -46,10 +46,8 @@ esyankampuste/
 
 ### Frontend
 *   **Vue 3 (Composition API):** Reaktif arayüz geliştirme.
-*   **Vite:** Hızlı geliştirme ve derleme aracı.
 *   **Vuex:** Global durum yönetimi (Giriş/çıkış kontrolleri).
 *   **Vue Router:** Dinamik rotalar ve slug tabanlı modal gösterimi.
-*   **Tailwind CSS & Flowbite:** Responsive, modern ve şık arayüz tasarımı.
 *   **Axios:** HTTP istekleri yönetimi.
 *   **Vue3-Toastify:** Kullanıcı dostu bildirim pencereleri.
 
@@ -63,7 +61,7 @@ esyankampuste/
 
 ---
 
-## 🚀 Çalıştırma ve Kurulum
+##  Çalıştırma ve Kurulum
 
 ### 1. Seçenek: Demo Modunda Başlatma (Sadece Frontend)
 Uygulamayı backend ve veritabanı kurulumu yapmadan, mock veriler ve otomatik giriş yapılmış bir kullanıcıyla doğrudan denemek için:
