@@ -2,6 +2,17 @@
 
 Üniversite kampüsü öğrencileri için eşya **alım-satım**, **takas** ve **kayıp-bulundu** platformu.
 
+## Demo
+
+> Demo versiyonu backend kurulmadan çalışır, örnek verilerle geliyor.
+
+```bash
+cd app
+cp .env.demo .env.local
+npm install
+npm run dev
+```
+
 ## Proje Yapısı
 
 ```
@@ -10,16 +21,13 @@ esyankampuste/
 └── backend/    → Node.js + Express REST API
 ```
 
-## Hızlı Başlangıç
+## Kurulum (Tam Sürüm)
 
 ### 1. Bağımlılıkları Yükle
 
 ```bash
-# Frontend
 cd app && npm install
-
-# Backend
-cd backend && npm install
+cd ../backend && npm install
 ```
 
 ### 2. Backend Ortam Değişkenlerini Ayarla
@@ -32,10 +40,7 @@ cp backend/config/config.env.example backend/config/config.env
 
 ### 3. Veritabanını Oluştur
 
-Supabase veya yerel PostgreSQL'de çalıştır:
-
 ```bash
-# psql ile:
 psql -U kullanici -d veritabani -f backend/schema.sql
 ```
 
@@ -68,7 +73,6 @@ cd app && npm run dev
 | Can Özel | can.ozel@ogr.edu.tr | Password123! |
 
 ---
-
 ## Teknolojiler
 
 **Frontend:** Vue 3 · Vite · Vuex · Vue Router · Tailwind CSS

@@ -5,6 +5,7 @@ import { useRoute, useRouter } from "vue-router";
 import { ChevronLeftIcon, ChevronRightIcon, MagnifyingGlassIcon } from "@heroicons/vue/20/solid";
 import LostProductCard from "../components/LostProductCard.vue";
 import ProductModal from "./ProductModal.vue";
+import { DEMO_MODE, mockLostProducts } from "../mock/mockData";
 
 const route = useRoute();
 const router = useRouter();
@@ -34,6 +35,22 @@ watch(
 
 // get product_ad_list
 const fetchProducts = async () => {
+  if (DEMO_MODE) {
+    const search = (route.query.search || "").toLowerCase();
+    let filtered = mockLostProducts;
+    if (search) {
+      filtered = mockLostProducts.filter(
+        (p) =>
+          p.title.toLowerCase().includes(search) ||
+          p.description.toLowerCase().includes(search)
+      );
+    }
+    products.value = filtered;
+    paginationInfo.value = null;
+    checkForSlug();
+    return;
+  }
+
   try {
     const search = route.query.search || "";
     const page = route.query.page || 1;
@@ -61,6 +78,7 @@ const fetchProducts = async () => {
     router.push("/login");
   }
 };
+
 
 onMounted(fetchProducts);
 

@@ -1,9 +1,14 @@
 import axios from "axios";
 import { ref } from "vue";
+import { DEMO_MODE, mockMyProducts } from "../mock/mockData";
 
 export function useMyProducts() {
   const myproducts = ref(null);
   const fetchMyProducts = async () => {
+    if (DEMO_MODE) {
+      myproducts.value = mockMyProducts;
+      return;
+    }
     try {
       const token = localStorage.getItem("access_token");
       const response = await axios.get(

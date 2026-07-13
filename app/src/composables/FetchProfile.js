@@ -1,6 +1,11 @@
 import axios from "axios";
+import { DEMO_MODE, demoUser } from "../mock/mockData";
 
 export const fetchProfile = async () => {
+  if (DEMO_MODE) {
+    return { data: { success: true, data: demoUser } };
+  }
+
   try {
     const token = localStorage.getItem("access_token");
     const response = await axios.get(
@@ -22,6 +27,6 @@ export const fetchProfile = async () => {
     } else {
       console.error("Profil Bilgileri Alma Hatası:", error.message);
     }
-    throw error; // Hata durumunda da fırlat, böylece hata yönetilebilir
+    throw error;
   }
 };

@@ -1,6 +1,7 @@
 import { ref, watch, onMounted } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import axios from "axios";
+import { DEMO_MODE, mockProducts } from "../mock/mockData";
 
 export function useProducts() {
   const products = ref([]);
@@ -13,6 +14,23 @@ export function useProducts() {
   const router = useRouter();
 
   const fetchProducts = async () => {
+    if (DEMO_MODE) {
+      const search = (route.query.search || "").toLowerCase();
+      let filtered = mockProducts;
+      if (search) {
+        filtered = mockProducts.filter(
+          (p) =>
+            p.title.toLowerCase().includes(search) ||
+            p.description.toLowerCase().includes(search)
+        );
+      }
+      products.value = filtered;
+      paginationInfo.value = { total: filtered.length, page: 1, limit: 8 };
+      isProductsLoaded.value = true;
+      checkForSlug();
+      return;
+    }
+
     try {
       const search = route.query.search || "";
       const page = route.query.page || 1;
